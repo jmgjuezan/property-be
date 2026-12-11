@@ -1,6 +1,10 @@
 # About
 This is an API project that delivers the RESTful endpoints that power the [Property Management](https://github.com/jmgjuezan/property).
 
+## Tools
+* Git
+* PyCharm
+
 ## Built using
 * Python
 * FastAPI
@@ -50,6 +54,8 @@ Util - common code snippet or functions
 
 ## Database structure
 
+Database used is mongodb, nosql, free tier
+
 See https://github.com/jmgjuezan/property-be/tree/master/app/db
 
 ## Create virtual environment
@@ -83,3 +89,13 @@ See https://github.com/jmgjuezan/property-be/tree/master/app/db
 Password Hash - https://bcrypt-generator.com/
 
 JWT - https://www.jwt.io/
+
+## How to deploy (manually via vercel CLI)
+
+1. Install [node](https://nodejs.org/en/download/current)
+2. Install vercel using npm
+```npm i -g vercel```
+3. Login to vercel
+```vercel login```
+4. Deploy to vercel via CLI (Skip 1 to 3, if done once)
+```vercel .```
