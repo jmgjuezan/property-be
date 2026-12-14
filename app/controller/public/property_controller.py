@@ -8,4 +8,4 @@ router = APIRouter()
 def find_one(
     property_id: str
 ):
-    return service.find_one(property_id)
+    return service.find_one(property_id, sensitive_fields=["address"])

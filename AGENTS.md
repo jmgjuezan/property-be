@@ -11,6 +11,7 @@ This repository is the Python/FastAPI backend for the Property Management UI. Th
 - Treat `.env` and credentials as private. Use `.env-template` for documenting required configuration; never copy secret values into source, logs, or examples.
 - Keep database changes consistent with the documented structure in `app/db/README.md` and the existing MongoDB access patterns.
 - Add or update focused tests under `test/` when changing behavior.
+- Always use LF (`\n`) line endings in all files; never write or convert files to CRLF (`\r\n`).
 
 ## Useful commands
 

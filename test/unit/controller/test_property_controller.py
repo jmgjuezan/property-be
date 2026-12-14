@@ -65,3 +65,51 @@ def test_delete_property(client, monkeypatch):
 def test_unauthenticated_request_rejected(unauthenticated_client):
     res = unauthenticated_client.get("/api/v1/properties")
     assert res.status_code == status.HTTP_401_UNAUTHORIZED
+
+
+def test_get_private_property_by_id_keeps_address(client, monkeypatch):
+    import app.service.property_service as property_service
+
+    mock_doc = {
+        "_id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "name": "Ocean View Villa",
+        "address": "123 Secret Beach Rd, Suite 100",
+    }
+    monkeypatch.setattr(property_service.repository, "find_one", lambda _: mock_doc)
+
+    res = client.get("/api/v1/properties/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["data"]["address"] == "123 Secret Beach Rd, Suite 100"
+
+
+def test_get_public_property_by_id_sanitizes_address(unauthenticated_client, monkeypatch):
+    import app.service.property_service as property_service
+
+    mock_doc = {
+        "_id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "name": "Ocean View Villa",
+        "address": "123 Secret Beach Rd, Suite 100",
+    }
+    monkeypatch.setattr(property_service.repository, "find_one", lambda _: mock_doc)
+
+    res = unauthenticated_client.get("/api/v1/public/properties/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["status"] is True
+    assert body["message"] == "Property found"
+    assert body["data"]["name"] == "Ocean View Villa"
+    assert body["data"]["address"] == ""
+    assert mock_doc["address"] == "123 Secret Beach Rd, Suite 100"
+
+
+def test_get_public_property_by_id_not_found(unauthenticated_client, monkeypatch):
+    import app.service.property_service as property_service
+
+    monkeypatch.setattr(property_service.repository, "find_one", lambda _: None)
+
+    res = unauthenticated_client.get("/api/v1/public/properties/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["message"] == "No property found"
+    assert body["data"] is None

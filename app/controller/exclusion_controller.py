@@ -1,4 +1,5 @@
 import app.model.exclusion_model as repository
+import app.service.exclusion_service as service
 from datetime import date
 from fastapi import APIRouter, Depends, status
 from ..schema.exclusion_schema import Exclusion
@@ -27,9 +28,7 @@ def find_all(
     from_date: date | None = None,
     to_date: date | None = None
 ):
-    results = repository.find_all(name, property, from_date, to_date)
-    message = "Exclusion found" if len(results) > 0 else "No exclusion found"
-    return api_response(data=results, message=message)
+    return service.find_all(name, property, from_date, to_date)
 
 
 @router.get("/exclusions/{exclusion_id}")
@@ -37,12 +36,7 @@ def find_one(
     _current_user: Annotated[User, Depends(get_current_user)],
     exclusion_id: str
 ):
-    if len(exclusion_id) < 24:
-        return api_response(data=None, message="No exclusion found")
-
-    result = repository.find_one(exclusion_id)
-    message = "Exclusion found" if result else "No exclusion found"
-    return api_response(data=result, message=message)
+    return service.find_one(exclusion_id)
 
 
 @router.post("/exclusions", status_code=status.HTTP_201_CREATED)

@@ -40,3 +40,57 @@ def test_delete_tenant(client, monkeypatch):
 
     res = client.delete("/api/v1/tenants/64f1a2b3c4d5e6f7a8b9c0d1")
     assert res.status_code == status.HTTP_204_NO_CONTENT
+
+
+def test_get_private_tenant_by_id_keeps_names(client, monkeypatch):
+    import app.service.tenant_service as tenant_service
+
+    mock_doc = {
+        "_id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "firstName": "Alice",
+        "middleName": "Marie",
+        "lastName": "Smith",
+    }
+    monkeypatch.setattr(tenant_service.repository, "find_one", lambda _: mock_doc)
+
+    res = client.get("/api/v1/tenants/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["data"]["firstName"] == "Alice"
+    assert body["data"]["middleName"] == "Marie"
+    assert body["data"]["lastName"] == "Smith"
+
+
+def test_get_public_tenant_by_id_sanitizes_middle_and_last_name(unauthenticated_client, monkeypatch):
+    import app.service.tenant_service as tenant_service
+
+    mock_doc = {
+        "_id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "firstName": "Alice",
+        "middleName": "Marie",
+        "lastName": "Smith",
+    }
+    monkeypatch.setattr(tenant_service.repository, "find_one", lambda _: mock_doc)
+
+    res = unauthenticated_client.get("/api/v1/public/tenants/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["status"] is True
+    assert body["message"] == "Tenant found"
+    assert body["data"]["firstName"] == "Alice"
+    assert body["data"]["middleName"] == ""
+    assert body["data"]["lastName"] == ""
+    assert mock_doc["middleName"] == "Marie"
+    assert mock_doc["lastName"] == "Smith"
+
+
+def test_get_public_tenant_by_id_not_found(unauthenticated_client, monkeypatch):
+    import app.service.tenant_service as tenant_service
+
+    monkeypatch.setattr(tenant_service.repository, "find_one", lambda _: None)
+
+    res = unauthenticated_client.get("/api/v1/public/tenants/64f1a2b3c4d5e6f7a8b9c0d1")
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert body["message"] == "No tenant found"
+    assert body["data"] is None

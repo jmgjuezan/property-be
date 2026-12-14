@@ -8,4 +8,4 @@ router = APIRouter()
 def find_one(
     tenant_id: str
 ):
-    return service.find_one(tenant_id)
+    return service.find_one(tenant_id, sensitive_fields=["middleName", "lastName"])

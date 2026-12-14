@@ -294,6 +294,7 @@ def is_valid_object_id(model_id: str) -> bool:
 
 ### 9.1 Modern Linting and Formatting
 - **Ruff**: Recommended for high-performance formatting and linting (replaces Flake8, Black, isort, and pyupgrade in one tool).
+- **Line Endings**: Always use **LF (`\n`)** line endings across all files; never use CRLF (`\r\n`).
 - **Line Length**: 88 to 100 characters max.
 - **Type Checking**: Strict type annotations checked with `mypy` or `pyright`.
 - **Pre-commit**: Utilize pre-commit hooks or CI checks to enforce formatting and prevent commits with unformatted files or unresolved type errors.

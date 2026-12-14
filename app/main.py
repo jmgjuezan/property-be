@@ -39,11 +39,11 @@ app.include_router(payment_router, prefix="/api/v1", tags=["Payment"])
 app.include_router(property_router, prefix="/api/v1", tags=["Property"])
 app.include_router(tenant_router, prefix="/api/v1", tags=["Tenant"])
 
-app.include_router(public_due_router, prefix="/api/v1", tags=["Due"])
-app.include_router(public_exclusion_router, prefix="/api/v1", tags=["Exclusion"])
-app.include_router(public_payment_router, prefix="/api/v1", tags=["Payment"])
-app.include_router(public_property_router, prefix="/api/v1", tags=["Property"])
-app.include_router(public_tenant_router, prefix="/api/v1", tags=["Tenant"])
+app.include_router(public_due_router, prefix="/api/v1", tags=["Public"])
+app.include_router(public_exclusion_router, prefix="/api/v1", tags=["Public"])
+app.include_router(public_payment_router, prefix="/api/v1", tags=["Public"])
+app.include_router(public_property_router, prefix="/api/v1", tags=["Public"])
+app.include_router(public_tenant_router, prefix="/api/v1", tags=["Public"])
 
 
 @app.exception_handler(404)
