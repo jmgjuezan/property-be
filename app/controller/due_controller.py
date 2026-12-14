@@ -25,7 +25,7 @@ def find_all(
     name: str | None = None,
     property: str | None = None
 ):
-    return service.find_all()
+    return service.find_all(name, property)
 
 
 @router.get("/dues/{due_id}")

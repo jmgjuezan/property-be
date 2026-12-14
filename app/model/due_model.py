@@ -1,5 +1,6 @@
 import pymongo
 from bson.objectid import ObjectId
+from typing import Any
 from ..db.database import db
 from ..util.format_helper import format_db_fields, format_ui_field, format_ui_fields
 
@@ -16,13 +17,26 @@ fields = [
 ]
 
 
-def find_all():
-    results = collection.find({
-        "$or": [
+def find_all(
+    name: str | None = None,
+    property: str | None = None
+):
+    where: dict[str, Any] = {"$and": [
+        {"$or": [
             {"deleted": {"$exists": False}},
             {"deleted": False}
-        ]
-    }).sort("dueDate", pymongo.ASCENDING)
+        ]}
+    ]}
+
+    if property is not None:
+        where["$and"].append({"property": property})
+    if name is not None:
+        where["$and"].append({"$or": [
+            {"name": name},
+            {"breakdown.name": name}
+        ]})
+
+    results = collection.find(where).sort("dueDate", pymongo.ASCENDING)
     results = format_ui_fields(results, fields)
     return results
 

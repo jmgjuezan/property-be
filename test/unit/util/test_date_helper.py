@@ -22,6 +22,17 @@ def test_format_db_date_handles_none():
     assert formatted["paymentDate"] is None
 
 
+def test_format_db_date_handles_missing_and_multiple_fields():
+    data = {
+        "fromDate": date(2026, 1, 5),
+        "toDate": date(2026, 1, 31),
+    }
+    formatted = format_db_date(data, ["fromDate", "toDate", "missingDate"])
+    assert formatted["fromDate"] == datetime(2026, 1, 5, tzinfo=timezone.utc)
+    assert formatted["toDate"] == datetime(2026, 1, 31, tzinfo=timezone.utc)
+    assert "missingDate" not in formatted
+
+
 def test_format_ui_date_converts_to_date():
     data = {
         "paymentDate": datetime(2026, 5, 20, 10, 30, 0, tzinfo=timezone.utc),
@@ -30,3 +41,10 @@ def test_format_ui_date_converts_to_date():
     formatted = format_ui_date(data, ["paymentDate"])
     assert isinstance(formatted["paymentDate"], date)
     assert formatted["paymentDate"] == date(2026, 5, 20)
+
+
+def test_format_ui_date_handles_none_and_missing_fields():
+    data = {"paymentDate": None}
+    formatted = format_ui_date(data, ["paymentDate", "missingDate"])
+    assert formatted["paymentDate"] is None
+    assert "missingDate" not in formatted

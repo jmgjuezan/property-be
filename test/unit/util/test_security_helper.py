@@ -22,6 +22,7 @@ def test_create_access_token_payload():
 
     assert isinstance(token, str)
     assert len(token) > 0
+    assert "exp" not in payload
 
     secret = os.getenv("SECRET_KEY", "")
     algo = os.getenv("ALGORITHM", "")
