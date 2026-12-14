@@ -1,4 +1,5 @@
 import app.model.payment_model as repository
+import app.service.payment_service as service
 from fastapi import APIRouter, Depends, status
 from ..schema.payment_schema import Payment
 from ..schema.user_schema import User
@@ -24,9 +25,7 @@ def find_all(
     paid_by: str | None = None,
     property: str | None = None
 ):
-    results = repository.find_all(paid_by, property)
-    message = "Payment found" if len(results) > 0 else "No payment found"
-    return api_response(data=results, message=message)
+    return service.find_all(paid_by, property)
 
 
 @router.get("/payments/{payment_id}")
@@ -34,12 +33,7 @@ def find_one(
     _current_user: Annotated[User, Depends(get_current_user)],
     payment_id: str
 ):
-    if len(payment_id) < 24:
-        return api_response(data=None, message="No payment found")
-
-    result = repository.find_one(payment_id)
-    message = "Payment found" if result else "No payment found"
-    return api_response(data=result, message=message)
+    return service.find_one(payment_id)
 
 
 @router.post("/payments", status_code=status.HTTP_201_CREATED)

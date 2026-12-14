@@ -1,4 +1,5 @@
 import app.model.due_model as repository
+import app.service.due_service as service
 from fastapi import APIRouter, Depends, status
 from ..schema.due_schema import Due
 from ..schema.user_schema import User
@@ -19,10 +20,12 @@ def delete(
 
 
 @router.get("/dues")
-def find_all(_current_user: Annotated[User, Depends(get_current_user)],):
-    results = repository.find_all()
-    message = "Due found" if len(results) > 0 else "No due found"
-    return api_response(data=results, message=message)
+def find_all(
+    _current_user: Annotated[User, Depends(get_current_user)],
+    name: str | None = None,
+    property: str | None = None
+):
+    return service.find_all()
 
 
 @router.get("/dues/{due_id}")
@@ -30,12 +33,7 @@ def find_one(
     _current_user: Annotated[User, Depends(get_current_user)],
     due_id: str
 ):
-    if len(due_id) < 24:
-        return api_response(data=None, message="No due found")
-
-    result = repository.find_one(due_id)
-    message = "Due found" if result else "No due found"
-    return api_response(data=result, message=message)
+    return service.find_one(due_id)
 
 
 @router.post("/dues", status_code=status.HTTP_201_CREATED)

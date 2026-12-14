@@ -1,4 +1,5 @@
 import app.model.tenant_model as repository
+import app.service.tenant_service as service
 from fastapi import APIRouter, Depends, Query, status
 from ..schema.tenant_schema import Tenant
 from ..schema.user_schema import User
@@ -53,12 +54,7 @@ def find_one(
     _current_user: Annotated[User, Depends(get_current_user)],
     tenant_id: str
 ):
-    if len(tenant_id) < 24:
-        return api_response(data=None, message="No tenant found")
-
-    result = repository.find_one(tenant_id)
-    message = "Tenant found" if result else "No tenant found"
-    return api_response(data=result, message=message)
+    return service.find_one(tenant_id)
 
 
 @router.post("/tenants", status_code=status.HTTP_201_CREATED)

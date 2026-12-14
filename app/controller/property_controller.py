@@ -1,4 +1,5 @@
 import app.model.property_model as repository
+import app.service.property_service as service
 from fastapi import APIRouter, Depends, status
 from ..schema.property_schema import Property
 from ..schema.user_schema import User
@@ -30,12 +31,7 @@ def find_one(
     _current_user: Annotated[User, Depends(get_current_user)],
     property_id: str
 ):
-    if len(property_id) < 24:
-        return api_response(data=None, message="No property found")
-
-    result = repository.find_one(property_id)
-    message = "Property found" if result else "No property found"
-    return api_response(data=result, message=message)
+    return service.find_one(property_id)
 
 
 @router.post("/properties", status_code=status.HTTP_201_CREATED)

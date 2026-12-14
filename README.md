@@ -1,5 +1,6 @@
 # About
-This is an API project that delivers the RESTful endpoints that power the [Property Management](https://github.com/jmgjuezan/property).
+This is an API project that delivers the RESTful endpoints that power the internal User Interface [Property Management](https://github.com/jmgjuezan/property).
+And public User Interface [Property Portal]().
 
 ## Tools
 * Git
@@ -32,12 +33,15 @@ property-be/\
 │   ├── schema/\
 │   │   ├── \_\_init\_\_.py\
 │   │   └── (model)_schema.py\
+│   ├── service/\
+│   │   ├── \_\_init\_\_.py\
+│   │   └── (model)_service.py\
 │   ├── db/\
 │   │   ├── \_\_init\_\_.py\
 │   │   └── database.py\
 │   └── util/\
 │       ├── \_\_init\_\_.py\
-│       └── response_wrapper.py\
+│       └── (utility name).py\
 └── requirements.txt
 
 main.py - contains base REST APIs as well as import controllers
